@@ -1,0 +1,13 @@
+{
+  "name": "machinecraft-3d",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "stills": "node engine/capture.mjs",
+    "video": "node engine/capture.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.66.0",
+    "three": "^0.187.0"
+  }
+}

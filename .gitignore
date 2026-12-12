@@ -1,0 +1,6 @@
+node_modules/
+episodes/*/frames/
+episodes/*/stills/
+episodes/*/qa/
+episodes/*/*.mp4
+.DS_Store

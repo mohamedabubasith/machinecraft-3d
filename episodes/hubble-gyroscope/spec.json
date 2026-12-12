@@ -1,0 +1,25 @@
+{
+  "slug": "hubble-gyroscope",
+  "title": "Hubble's sense of balance",
+  "fps": 30,
+  "size": [1080, 1920],
+  "shots": [
+    {"n": 1, "start": 0,   "frames": 75,  "caption": "Hubble's sense of balance?",      "move": "push in, low front",          "view": "assembled, slow spin"},
+    {"n": 2, "start": 75,  "frames": 75,  "caption": "A tiny spinning wheel.",          "move": "macro orbit around rotor",    "view": "assembled, spin"},
+    {"n": 3, "start": 150, "frames": 75,  "caption": "19,200 turns every minute.",      "move": "side push, motion blur",      "view": "fast spin, cyan speed ring", "source": 0},
+    {"n": 4, "start": 225, "frames": 90,  "caption": "Spin makes it resist tilting.",   "move": "wide, slight orbit",          "view": "base rocks, rings and rotor hold still"},
+    {"n": 5, "start": 315, "frames": 75,  "caption": "It feels every tiny turn.",       "move": "crane down, x-ray",           "view": "clear shell, glowing rotor", "source": 0},
+    {"n": 6, "start": 390, "frames": 90,  "caption": "Hubble carries six of them.",     "move": "crane up over six units",     "view": "six gyro cans", "source": 0},
+    {"n": 7, "start": 480, "frames": 90,  "caption": "Now it aims with just one.",      "move": "slow push",                   "view": "five go dark, one stays lit", "source": 1},
+    {"n": 8, "start": 570, "frames": 105, "caption": "A spinning wheel keeps Hubble on target.", "move": "orbit back to shot 1 framing", "view": "assembled, slow spin"}
+  ],
+  "sources": [
+    "https://assets.science.nasa.gov/content/dam/science/missions/hubble/multimedia/fact-sheets/hubble-fact-sheet-gyroscopes.pdf",
+    "https://science.nasa.gov/mission/hubble/observatory/design/hubble-one-gyro-mode/"
+  ],
+  "facts": [
+    "Hubble has six gyroscopes; each holds a wheel spinning at a constant 19,200 rpm (NASA gyroscope fact sheet).",
+    "The gyroscopes sense Hubble's motion; reaction wheels do the turning (NASA).",
+    "Since 2024 Hubble points using one gyroscope, keeping another in reserve (NASA one-gyro mode)."
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "slug": "object-in-kebab-case",
+  "title": "How <object> <does its job>",
+  "fps": 30,
+  "render_fps": 60,
+  "size": [1080, 1920],
+  "story": "Hook -> the normal case viewers know -> why it fails here (forces shown) -> the idea -> next problem -> its fix -> real numbers -> loop. Write the real ladder for this object here, before any shot.",
+  "sources": [
+    "https://primary-or-trusted-source-1",
+    "https://primary-or-trusted-source-2"
+  ],
+  "facts": [
+    "One sourced fact per line, with the source named at the end (Source name)."
+  ],
+  "lab_note": "Say which shots exaggerate a slope, speed or size to make physics visible. Real numbers appear only in the numbers shot.",
+  "shots": [
+    {
+      "n": 1,
+      "start": 0,
+      "frames": 75,
+      "caption": "Hook question, max ~7 words?",
+      "place": "where the story is: the real world of the object (e.g. hillside), or a dark studio only if the situation really changes (inside the machine, space, map)",
+      "view": "camera + what is on screen + which parts are labelled"
+    },
+    {
+      "n": 2,
+      "start": 75,
+      "frames": 75,
+      "caption": "The normal case, in plain words.",
+      "place": "same world as shot 1",
+      "view": "close-up of the normal part, labelled",
+      "source": 0
+    }
+  ]
+}

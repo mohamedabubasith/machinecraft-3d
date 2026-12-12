@@ -1,0 +1,87 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #07090C; overflow: hidden; }
+  #c { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  /* Caption sits below the top 250 px UI zone, clear of the right 140 px. */
+  #cap {
+    position: absolute; left: 90px; right: 160px; top: 330px;
+    font: 800 86px/1.06 "Helvetica Neue", Helvetica, Arial, sans-serif;
+    letter-spacing: -1.5px; color: #fff;
+    text-shadow: 0 4px 22px rgba(0,0,0,.9), 0 0 3px rgba(0,0,0,.9);
+  }
+  #cap b { color: #3FE0FF; font-weight: 800; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "/node_modules/three/build/three.module.js",
+  "three/addons/": "/node_modules/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="cap"></div>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const ep = new URLSearchParams(location.search).get('ep');
+const spec = await (await fetch(`/episodes/${ep}/spec.json`)).json();
+const mod = await import(`/episodes/${ep}/scene.js`);
+const [W, H] = spec.size;
+
+const canvas = document.getElementById('c');
+const cap = document.getElementById('cap');
+// Log depth: close-ups (cm) and far mountains (km) in one view without z-fighting.
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true, logarithmicDepthBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(W, H, false);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.85;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x07090C);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.14;
+
+const camera = new THREE.PerspectiveCamera(38, W / H, 0.1, 200);
+// The composer renders off-screen, so canvas antialias does nothing: give its target 4x MSAA (no shimmer on thin parts).
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 }));
+composer.setPixelRatio(1);
+composer.setSize(W, H);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.35, 0.4, 0.93);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+const ctx = { THREE, scene, camera, renderer, bloom, spec };
+mod.build(ctx);
+
+const last = spec.shots[spec.shots.length - 1];
+window.TOTAL = last.start + last.frames;
+
+// Every frame is a pure function of the frame number, so renders are repeatable.
+window.renderAt = (f) => {
+  const shot = spec.shots.findLast(s => f >= s.start);
+  const lf = f - shot.start;
+  mod.update(ctx, f, shot, lf);
+  composer.render();
+  cap.innerHTML = shot.caption.replace(/(\d[\d,.]*)/g, '<b>$1</b>');
+  const k = Math.min(1, lf / 6);
+  cap.style.opacity = k;
+  cap.style.transform = `translateY(${(1 - k) * 28}px)`;
+};
+window.READY = true;
+</script>
+</body>
+</html>

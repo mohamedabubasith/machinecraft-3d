@@ -1,0 +1,95 @@
+name: episode
+# Antigravity (agy) writes one Machinecraft episode with the machinecraft-video skill,
+# then this job renders it, runs the flicker check and uploads final.mp4 + QA sheets.
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Object / question for the episode"
+        required: true
+      slug:
+        description: "Folder name under episodes/ (kebab-case)"
+        required: true
+      request_id:
+        description: "n8n request id (echoed in the run name)"
+        required: false
+        default: ""
+run-name: "episode ${{ inputs.slug }} ${{ inputs.request_id }}"
+permissions:
+  contents: write
+concurrency:
+  group: episode-${{ inputs.slug }}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      SLUG: ${{ inputs.slug }}
+      TOPIC: ${{ inputs.topic }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          npm ci
+          npx playwright install --with-deps chromium
+          python3 -m pip install -q numpy pillow
+      - name: Install Antigravity CLI
+        run: |
+          curl -fsSL https://antigravity.google/cli/install.sh | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          mkdir -p ~/.gemini/antigravity-cli
+          echo '{"modelProvider":"gemini"}' > ~/.gemini/antigravity-cli/settings.json
+      - name: Antigravity writes the episode
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          agy --version
+          case "$SLUG" in (*[!a-z0-9-]*|"") echo "bad slug"; exit 1;; esac
+          test ! -e "episodes/$SLUG" || { echo "episodes/$SLUG already exists"; exit 1; }
+          cat > /tmp/prompt.md <<PROMPT
+          Make one new @machinecraft.3d episode. Topic: ${TOPIC}
+          Episode folder: episodes/${SLUG}/
+          Follow .agents/skills/machinecraft-video/SKILL.md exactly: read all of it, references/helpers.md,
+          references/spec-template.json and the reference episode episodes/ooty-rack-railway/ before writing.
+          Write episodes/${SLUG}/spec.json (story ladder first, facts with source URLs, "place" per shot)
+          and episodes/${SLUG}/scene.js.
+          This is a Linux runner: run capture without PW_CHANNEL, e.g. node engine/capture.mjs ${SLUG} qa.
+          Run the qa mode, open every episodes/${SLUG}/qa/shot-NN.png and check it against the QA list;
+          fix and re-run until every sheet is clean. Do not render the video; the pipeline does that.
+          Do not change engine/ or the other episodes. Finish with a short list of the facts and their sources.
+          PROMPT
+          agy -p "$(cat /tmp/prompt.md)" --dangerously-skip-permissions --print-timeout 90m | tee agy-log.txt
+          test -f "episodes/$SLUG/spec.json" && test -f "episodes/$SLUG/scene.js"
+      - name: Render
+        run: node engine/capture.mjs "$SLUG" video
+      - name: Flicker check
+        run: python3 engine/flicker.py "$SLUG"
+      - name: Contact sheet
+        if: always()
+        run: |
+          f="episodes/$SLUG/final.mp4"
+          [ -f "$f" ] && ffmpeg -hide_banner -loglevel error -y -i "$f" -vf fps=1,scale=270:480,tile=8x5 -frames:v 1 "episodes/$SLUG/contact.png" || true
+      - name: Save episode source
+        if: always()
+        run: |
+          [ -d "episodes/$SLUG" ] || exit 0
+          git config user.name "mohamedabubasith"
+          git config user.email "mohamedabu.basith@gmail.com"
+          git checkout -b "episode/$SLUG"
+          git add "episodes/$SLUG/spec.json" "episodes/$SLUG/scene.js"
+          git commit -m "episode: $SLUG (written by Antigravity)" && git push -u origin "episode/$SLUG"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: episode-${{ inputs.slug }}
+          retention-days: 14
+          path: |
+            episodes/${{ inputs.slug }}/final.mp4
+            episodes/${{ inputs.slug }}/contact.png
+            episodes/${{ inputs.slug }}/qa/*.png
+            agy-log.txt

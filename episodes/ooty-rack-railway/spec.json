@@ -1,0 +1,158 @@
+{
+  "slug": "ooty-rack-railway",
+  "title": "How Ooty's train climbs a mountain",
+  "fps": 30,
+  "render_fps": 60,
+  "size": [
+    1080,
+    1920
+  ],
+  "story": "Known case (normal train on flat land) -> why it fails on a steep hill (grip vs gravity) -> idea (rack + cog) -> new problem (one row is bumpy) -> fix (second row offset half a tooth) -> next problem (going down) -> fix (brake cog on every coach + brakesman) -> real numbers -> loop.",
+  "shots": [
+    {
+      "n": 1,
+      "start": 0,
+      "frames": 75,
+      "caption": "How does a train climb a mountain?",
+      "view": "3/4 from the hill side: train climbing, valley and ridges behind",
+      "place": "hillside"
+    },
+    {
+      "n": 2,
+      "start": 75,
+      "frames": 75,
+      "caption": "A normal train: steel wheel on steel rail.",
+      "view": "close-up beside the track: wheel on rail, both labelled",
+      "place": "hillside"
+    },
+    {
+      "n": 3,
+      "start": 150,
+      "frames": 75,
+      "caption": "It moves only by grip (friction).",
+      "view": "3/4 from the hill side, track level: green grip dots + grip arrow",
+      "source": 4,
+      "place": "hillside"
+    },
+    {
+      "n": 4,
+      "start": 225,
+      "frames": 75,
+      "caption": "On a slope, gravity pulls it back.",
+      "view": "track and near hill tilt: red gravity arrows grow",
+      "source": 4,
+      "place": "hillside"
+    },
+    {
+      "n": 5,
+      "start": 300,
+      "frames": 75,
+      "caption": "Steeper hill + heavy coaches = too much.",
+      "view": "steeper: gravity arrows longer than grip, wheels start to spin",
+      "source": 4,
+      "place": "hillside"
+    },
+    {
+      "n": 6,
+      "start": 375,
+      "frames": 75,
+      "caption": "Grip loses: wheels spin, train slips back.",
+      "view": "wheels spin, train slides back, grip marks turn red",
+      "place": "hillside"
+    },
+    {
+      "n": 7,
+      "start": 450,
+      "frames": 75,
+      "caption": "The fix: a toothed rail + a cog wheel.",
+      "view": "body lifted off: rack rises, cog appears, both labelled",
+      "source": 1,
+      "place": "hillside, cutaway"
+    },
+    {
+      "n": 8,
+      "start": 525,
+      "frames": 75,
+      "caption": "Teeth lock together. No slipping.",
+      "view": "cog turning in the rack on the steep track",
+      "place": "hillside, cutaway"
+    },
+    {
+      "n": 9,
+      "start": 600,
+      "frames": 75,
+      "caption": "But one row of teeth rides bumpy.",
+      "view": "side view from the hill: ride-height chart jagged (one row)",
+      "source": 2,
+      "place": "hillside"
+    },
+    {
+      "n": 10,
+      "start": 675,
+      "frames": 75,
+      "caption": "Add a 2nd row, shifted half a tooth.",
+      "view": "row B rises half a tooth ahead, labels A/B",
+      "source": 2,
+      "place": "hillside, cutaway"
+    },
+    {
+      "n": 11,
+      "start": 750,
+      "frames": 75,
+      "caption": "One tooth always grips: smooth climb.",
+      "view": "ride-height chart flat (two rows)",
+      "source": 2,
+      "place": "hillside"
+    },
+    {
+      "n": 12,
+      "start": 825,
+      "frames": 75,
+      "caption": "Going down? Every coach has a brake cog.",
+      "view": "beside the coach, low: brake cog on the rack, glows",
+      "source": 3,
+      "place": "hillside"
+    },
+    {
+      "n": 13,
+      "start": 900,
+      "frames": 75,
+      "caption": "A brakesman in each coach works it.",
+      "view": "balcony: brakesman turns the brake wheel",
+      "source": 3,
+      "place": "hillside"
+    },
+    {
+      "n": 14,
+      "start": 975,
+      "frames": 75,
+      "caption": "1,330 m up in just 19 km.",
+      "view": "Kallar to Coonoor route drawn on a green relief hill",
+      "source": 0,
+      "place": "relief map on grass"
+    },
+    {
+      "n": 15,
+      "start": 1050,
+      "frames": 75,
+      "caption": "Gear by gear, up the Nilgiris.",
+      "view": "gentle pull-back into shot 1 (loop)",
+      "place": "hillside"
+    }
+  ],
+  "sources": [
+    "https://whc.unesco.org/uploads/nominations/944bis.pdf",
+    "https://en.wikipedia.org/wiki/Nilgiri_Mountain_Railway_X_class",
+    "https://en.wikipedia.org/wiki/Rack_railway",
+    "https://www.outlookindia.com/traveller/destinations/tamil-nadu-all-aboard-the-nilgiri-mountain-railway/",
+    "https://en.wikipedia.org/wiki/List_of_steepest_gradients_on_adhesion_railways"
+  ],
+  "facts": [
+    "Rack section climbs 1,330 m in 19 km; ruling grade 1 in 12 (UNESCO 944bis).",
+    "X class locos drive pinion (cog) wheels on the rack (Wikipedia, X class).",
+    "Abt system: two rack bars with teeth offset, so a pinion tooth is always engaged: smoother running (Wikipedia, Rack railway).",
+    "Each coach has its own brakeman working the coach brakes by hand, including the pinion brake on the rack (Outlook Traveller; UNESCO 944bis).",
+    "Normal (adhesion) trains move by wheel-rail friction; the steepest gradient they can work is limited by the load they can haul up and by braking downhill (Wikipedia, steepest adhesion gradients)."
+  ],
+  "lab_note": "Demo shots 4-6 and 8 tilt the track (and the near hillside with it) steeper than real to make the physics visible; the real number (1 in 12) is stated only in shot 14."
+}
